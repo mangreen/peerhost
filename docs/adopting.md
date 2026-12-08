@@ -29,6 +29,12 @@
 - 預期改動集中在 import 路徑與組裝，Room 本身不動。要用它的真實程式做一次接入試驗（spike）才算驗證；試驗放在它的分支，不動它的 main。
 - 已知風險：房主瀏覽器分頁在背景會被節流（桌面 Chrome 對只走 WebSocket 的分頁強力節流，手機更不可靠）；對策是 Wake Lock 與計畫性交接，**要真機實測**。信任等級是朋友之間：房主持有完整狀態。
 
+## 試驗結果（2026-12-09）
+
+讀過 king-of-tokyo 的真實程式後，**上面「預期改動集中在 import 路徑」不成立**：它的連線層（WebRTC 直連、停泊、後備接手與計畫性交接、複本同步，M5–M10）比 peerhost 目前的連線層完整，現在換上會讓功能倒退。完整對照在 king-of-tokyo 的 [ADR-0008](https://github.com/mangreen/king-of-tokyo/blob/docs/peerhost-adoption-eval/docs/adr/0008-peerhost-adoption-evaluation.md)（合併進 main 前在該分支）。
+
+決定（使用者）：先寫評估，**peerhost 補齊 WebRTC、停泊、後備接手後再換**；最終所有部署在 GitHub Pages 的遊戲連向同一個中繼（見 [ADR-0003](adr/0003-relay-hosting-and-authorization.md) 的「共用一個、各遊戲獨立設定」）。
+
 ## 試驗要留下的紀錄
 
 接入試驗請把結果寫在 king-of-tokyo 的 `docs/adr/`（它採用 peerhost 的決定與改動範圍），並在這裡的 README 或 ADR 加一行連結，讓兩邊的對話與人都找得到。
