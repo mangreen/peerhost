@@ -2,7 +2,9 @@
 
 給回合制網頁遊戲用的房主權威 P2P 多人連線函式庫。
 
-**目前狀態：還沒有程式碼，不能使用。**
+**目前狀態：程式還在 [survive-the-island](https://github.com/mangreen/survive-the-island) 的 `packages/peerhost`，穩定後才抽到這個 repo；這裡目前只有文件，還不能直接安裝使用。**
+
+設計決策見 [`docs/adr/`](docs/adr/README.md)。
 
 ## 目標
 
