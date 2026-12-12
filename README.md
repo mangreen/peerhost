@@ -4,7 +4,7 @@
 
 **目前狀態：程式還在 [survive-the-island](https://github.com/mangreen/survive-the-island) 的 `packages/peerhost`，穩定後才抽到這個 repo；這裡目前只有文件，還不能直接安裝使用。**
 
-設計決策見 [`docs/adr/`](docs/adr/README.md)。
+設計決策見 [`docs/adr/`](docs/adr/README.md)。部署與維護中繼伺服器見 [`docs/relay-operations.md`](docs/relay-operations.md)。
 
 ## 目標
 
