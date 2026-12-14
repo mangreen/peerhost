@@ -15,7 +15,7 @@
 
 1. **確認遊戲碼不被 peerhost 規定長相**：peerhost 不 import 任何遊戲的程式；遊戲只透過介面接進去（ADR-0001）。
 2. **連線層接法**：把 Gateway 的握手、憑證、重連、限流、中繼客戶端的 import 換成 peerhost 的連線層；你的 `ToHost`／`ToClient` 訊息照舊，當作不透明內容傳。
-3. **版本**：連線時比對協定版本，版本不合會有明確的拒絕原因；你的遊戲協定改版時記得升版本。
+3. **版本**：連線時比對協定版本，版本不合會有明確的拒絕原因；你的遊戲協定改版時記得升版本。peerhost 自己的發行版本與釘版本的寫法見 [ADR-0007](adr/0007-versioning-and-distribution.md)（搬出 repo 之前不打 tag）。
 4. **選用功能**：心跳與閒置偵測、玩家自我介紹（暱稱）都是選用，不給就沒有。
 5. **中繼**：`apps/relay`，用 `GAME`＋`ORIGINS` 設定你的遊戲代號與網頁來源；部署與授權見 [ADR-0003](adr/0003-relay-hosting-and-authorization.md)。
 6. **驗證**：跑你自己的測試；peerhost 內的玩具遊戲測試示範了只用連線層的做法。
